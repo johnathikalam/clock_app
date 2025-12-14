@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class ClockView extends StatefulWidget {
+  const ClockView({super.key});
   @override
   _ClockViewState createState() => _ClockViewState();
 }
@@ -13,8 +14,10 @@ class _ClockViewState extends State<ClockView> {
 
   @override
   void initState() {
-    Timer.periodic(Duration(seconds: 1), (timer) {
-      setState(() {});
+    Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (mounted) {
+        setState(() {});
+      }
     });
     super.initState();
   }
@@ -27,7 +30,7 @@ class _ClockViewState extends State<ClockView> {
       child: Transform.rotate(
         angle: -pi / 2,
         child: CustomPaint(
-          painter: ClockPainter(),
+          painter: ClockPainter(theme: Theme.of(context)),
         ),
       ),
     );
@@ -35,7 +38,10 @@ class _ClockViewState extends State<ClockView> {
 }
 
 class ClockPainter extends CustomPainter {
+  final ThemeData theme;
   var dateTime = DateTime.now();
+
+  ClockPainter({required this.theme});
 
   //60 sec - 360, 1 sec - 6degree
   //12 hours  - 360, 1 hour - 30degrees, 1 min - 0.5degrees
@@ -47,22 +53,25 @@ class ClockPainter extends CustomPainter {
     var center = Offset(centerX, centerY);
     var radius = min(centerX, centerY);
 
-    var fillBrush = Paint()..color = const Color(0xFFEAECFF);
-    var fullFillBrush = Paint()..color = const Color(0xFF2D2F41);
+    final isDarkMode = theme.brightness == Brightness.dark;
+
+
+    var fillBrush = Paint()..color = isDarkMode ? const Color(0xFFEAECFF) : Colors.white70;
+    var fullFillBrush = Paint()..color = isDarkMode ? const Color(0xFF2D2F41) : Colors.black.withOpacity(0.05);
 
     var outlineBrush = Paint()
-      ..color = const Color(0xFFEAECFF)
+      ..color = isDarkMode ? const Color(0xFFEAECFF) : Colors.black.withOpacity(0.5)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 5;
+      ..strokeWidth = isDarkMode ? 5 : 3;
 
     var coverOutlineBrush = Paint()
-      ..color = const Color(0xFFEAECFF)
+      ..color = isDarkMode ? const Color(0xFFEAECFF) : Colors.black.withOpacity(0.1)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
 
     var coverOutlineBrushGradient = Paint()
       ..shader = RadialGradient(
-        colors: [Color(0xFFEAECFF), Color(0xFF2D2F41)],
+        colors: isDarkMode ? [const Color(0xFFEAECFF), Color(0xFF2D2F41)] : [ Color(0xFF2D2F41), Colors.white],
       ).createShader(Rect.fromCircle(center: center, radius: radius))
       ..style = PaintingStyle.stroke
       ..strokeWidth = 10;
@@ -77,27 +86,26 @@ class ClockPainter extends CustomPainter {
       ..strokeWidth = 1;
 
     var minHandBrush = Paint()
-      ..shader = const RadialGradient(colors: [Color(0xFF2D2F41), Color(0xFF2D2F41)])
-          .createShader(Rect.fromCircle(center: center, radius: radius))
+      ..shader = const RadialGradient(colors: [Color(0xFF2D2F41), Color(0xFF2D2F41)]).createShader(Rect.fromCircle(center: center, radius: radius))
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = 3;
 
     var hourHandBrush = Paint()
-      ..shader = const RadialGradient(colors: [Color(0xFF2D2F41), Color(0xFF2D2F41)])
-          .createShader(Rect.fromCircle(center: center, radius: radius))
+      ..shader = const RadialGradient(colors: [Color(0xFF2D2F41), Color(0xFF2D2F41)]).createShader(Rect.fromCircle(center: center, radius: radius))
+
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = 3;
 
     var longDashBrush = Paint()
-      ..color = const Color(0xFFEAECFF)
+      ..color = isDarkMode ? const Color(0xFFEAECFF) : Colors.black54
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = 2.5;
 
     var shortDashBrush = Paint()
-      ..color = const Color(0xFFEAECFF)
+      ..color = isDarkMode ? const Color(0xFFEAECFF) : Colors.black54
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = 1.5;
@@ -180,7 +188,7 @@ class ClockPainter extends CustomPainter {
 
       canvas.drawCircle(center, radius - 10, coverOutlineBrush);
 
-      canvas.drawCircle(center, radius - 3, coverOutlineBrushGradient);
+      // canvas.drawCircle(center, radius - 3, coverOutlineBrushGradient);
     }
 
 

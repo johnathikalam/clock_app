@@ -32,15 +32,15 @@ class TimerScreen extends ConsumerWidget {
               alignment: Alignment.center,
               children: [
                 SizedBox(
-                  height: 280,
-                  width: 280,
+                  height: 320,
+                  width: 320,
                   child: CircularProgressIndicator(
                     backgroundColor: theme.colorScheme.surface,
                     color: theme.colorScheme.secondary,
                     value: timerState.initialTime > 0
                         ? timerState.remainingTime / timerState.initialTime
                         : 0,
-                    strokeWidth: 12,
+                    strokeWidth: 8,
                   ),
                 ),
                 GestureDetector(

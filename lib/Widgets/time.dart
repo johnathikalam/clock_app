@@ -15,8 +15,10 @@ class _TimeViewState extends State<TimeView> {
 
   @override
   void initState() {
-    Timer.periodic(Duration(seconds: 1), (timer) {
-      setState(() {});
+    Timer.periodic(const Duration(seconds: 1), (timer) {
+      if(mounted){
+        setState(() {});
+      }
     });
     super.initState();
   }
@@ -28,30 +30,25 @@ class _TimeViewState extends State<TimeView> {
     String format = DateFormat('a').format(dateTime).toUpperCase();
 
 
-    return Container(
-      // margin: EdgeInsets.only(left:50),
-      child : Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Text(formattedTime,
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Text(formattedTime,
+          style: GoogleFonts.kanit(
+          fontSize: 40,
+          fontWeight: FontWeight.w600,
+        ),),
+      const SizedBox(width: 10,),
+      Padding(
+        padding: const EdgeInsets.only(bottom:5),
+        child: Text(format,
             style: GoogleFonts.kanit(
-            color: Color(0xFFEAECFF),
-            fontSize: 40,
-            fontWeight: FontWeight.w600,
+            fontSize: 25,
+            fontWeight: FontWeight.w500,
           ),),
-        SizedBox(width: 10,),
-        Padding(
-          padding: const EdgeInsets.only(bottom:5),
-          child: Text(format,
-              style: GoogleFonts.kanit(
-              color: Color(0xFFEAECFF),
-              fontSize: 25,
-              fontWeight: FontWeight.w500,
-            ),),
-        ),
-        ],
-      )
+      ),
+      ],
     );
   }
 }

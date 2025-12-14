@@ -1,98 +1,62 @@
+import 'package:alarm_clock/Providers/theme_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 import '../Widgets/clock.dart';
 import '../Widgets/time.dart';
 
-class ClockScreen extends StatefulWidget {
+class ClockScreen extends ConsumerWidget {
   const ClockScreen({super.key});
 
   @override
-  State<ClockScreen> createState() => _ClockScreenState();
-}
-
-class _ClockScreenState extends State<ClockScreen> {
-
-
-  @override
-  Widget build(BuildContext context) {
-    String formattedDay = DateFormat('EEEE').format(DateTime.now());
-    String formattedDate = DateFormat('d  MMM').format(DateTime.now());
-    String formattedYear = DateFormat('y').format(DateTime.now());
-
+  Widget build(BuildContext context, WidgetRef ref) {
+    final now = DateTime.now();
+    final formattedDay = DateFormat('EEEE').format(now);
+    final formattedDate = DateFormat('d MMMM').format(now);
+    final theme = ref.watch(themeProvider);
 
     return Scaffold(
-      backgroundColor: Color(0xFF2D2F41),
       appBar: AppBar(
-        title: Padding(
-          padding: const EdgeInsets.only(top:20.0),
-          child: Center(
-            child: Text(
-              "Clock",
-              style: GoogleFonts.kanit(
-                color: Color(0xFFEAECFF),
-                fontSize: 35,
-                fontWeight: FontWeight.w600,
-              ),
+        title: Text(
+          "World Clock",
+          style: GoogleFonts.kanit(),
+        ),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            onPressed: () => ref.read(themeProvider.notifier).toggleTheme(),
+            icon: Icon(
+              theme == ThemeMode.dark ? Icons.light_mode : Icons.dark_mode,
             ),
           ),
-        ),
+        ],
       ),
-      body: Container(
-        color: Color(0xFF2D2F41),
-        alignment: Alignment.center,
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-
+            const Spacer(),
             Text(
               formattedDay,
-              style: GoogleFonts.kanit(
-                color: Color(0xFFEAECFF),
-                fontSize: 45,
-                fontWeight: FontWeight.w600,
+              style: GoogleFonts.lato(
+                fontSize: 48,
+                fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 30),
-
-            ClockView(),
-
-            SizedBox(height: 20),
-
-
-            const TimeView(),
-
-            // SizedBox(height: 5),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  formattedDate,
-                  style: GoogleFonts.kanit(
-                    color: Color(0xFFEAECFF),
-                    fontSize: 22,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                SizedBox(width: 10,),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 3.0),
-                  child: Text(
-                    formattedYear,
-                    style: GoogleFonts.kanit(
-                      color: Color(0xFFEAECFF),
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-
-              ],
+            Text(
+              formattedDate,
+              style: GoogleFonts.lato(
+                fontSize: 24,
+              ),
             ),
-
+            const SizedBox(height: 40),
+            ClockView(),
+            const SizedBox(height: 40),
+            const TimeView(),
+            const Spacer(),
           ],
         ),
       ),
